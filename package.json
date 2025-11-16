@@ -1,0 +1,20 @@
+{
+  "name": "mongoose-database-project",
+  "version": "1.0.0",
+  "description": "Gestion de base de données avec Mongoose",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "nodemon app.js"
+  },
+  "dependencies": {
+    "mongoose": "^7.0.0",
+    "dotenv": "^16.0.0"
+  },
+  "devDependencies": {
+    "nodemon": "^2.0.0"
+  },
+  "keywords": ["mongoose", "mongodb", "database"],
+  "author": "Votre Nom",
+  "license": "MIT"
+}

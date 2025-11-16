@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Résultats Mongoose</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .log { background: #f5f5f5; padding: 10px; margin: 5px 0; border-radius: 5px; }
+        .success { color: green; }
+        .error { color: red; }
+    </style>
+</head>
+<body>
+    <h1>📊 Résultats des opérations Mongoose</h1>
+    <div id="results"></div>
+
+    <script>
+        // Script pour récupérer et afficher les résultats
+        async function loadResults() {
+            try {
+                const response = await fetch('/api/results');
+                const data = await response.json();
+                
+                const resultsDiv = document.getElementById('results');
+                data.forEach(log => {
+                    const logElement = document.createElement('div');
+                    logElement.className = `log ${log.type}`;
+                    logElement.textContent = log.message;
+                    resultsDiv.appendChild(logElement);
+                });
+            } catch (error) {
+                console.error('Erreur:', error);
+            }
+        }
+        
+        loadResults();
+    </script>
+</body>
+</html>
